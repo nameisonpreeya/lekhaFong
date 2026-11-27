@@ -213,8 +213,8 @@ function logRegistrationFailure(err, operation) {
 // ============================================================================
 // 2. IMAGE UPLOAD API
 // ============================================================================
+
 // API TEST: TC-001 - Upload a Valid JPG Image
-//
 // URL: http://localhost:3031/api/upload
 // Method: POST
 // Body: multipart/form-data
@@ -249,8 +249,8 @@ app.post('/api/upload', (req, res) => {
 // ============================================================================
 // 3. AUTHENTICATION (LOGIN / REGISTER)
 // ============================================================================
+
 // API TEST: TC-002 - Successful Customer Login
-//
 // URL: http://localhost:3031/api/auth/login
 // Method: POST
 // Body: application/json
@@ -258,7 +258,6 @@ app.post('/api/upload', (req, res) => {
 //   "email": "customer@example.com",
 //   "password": "CustomerDemo123"
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
@@ -274,7 +273,6 @@ app.post('/api/upload', (req, res) => {
 //     "email": "customer@example.com"
 //   }
 // }
-//
 // Description:
 // Authenticates a customer by email or username, records a successful LOGIN row,
 // and returns the account profile.
@@ -355,7 +353,6 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 // API TEST: TC-003 - Successful Customer Registration
-//
 // URL: http://localhost:3031/api/auth/register
 // Method: POST
 // Body: application/json
@@ -368,18 +365,16 @@ app.post('/api/auth/login', async (req, res) => {
 //   "username": "test_customer",
 //   "password": "TestPass123"
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "สมัครสมาชิกสำเร็จ"
 // }
-//
 // Description:
 // Validates the customer details, checks duplicate username and email, then
 // creates matching USER_ACCOUNT and CUSTOMER rows in one transaction.
-//
+
 
 app.post('/api/auth/register', async (req, res) => {
     const { first_name, last_name, email, phone, address, username, password } = req.body || {};
@@ -502,12 +497,11 @@ app.post('/api/auth/register', async (req, res) => {
 // ============================================================================
 // 4. USERS (CUSTOMER) MANAGEMENT
 // ============================================================================
+
 // API TEST: TC-004 - List Customers
-//
 // URL: http://localhost:3031/api/users
 // Method: GET
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure: JSON array of customer accounts
 // [
@@ -522,10 +516,8 @@ app.post('/api/auth/register', async (req, res) => {
 //     "phone": "0812345678"
 //   }
 // ]
-//
 // Description:
 // Returns all accounts whose role is Customer. Admin accounts are excluded.
-//
 
 app.get('/api/users', async (req, res) => {
     try {
@@ -543,7 +535,6 @@ app.get('/api/users', async (req, res) => {
 });
 
 // API TEST: TC-005 - Update Customer
-//
 // URL: http://localhost:3031/api/users/2
 // Method: PUT
 // Body: application/json
@@ -555,18 +546,15 @@ app.get('/api/users', async (req, res) => {
 //   "phone": "081-234-5678",
 //   "address": "Bangkok"
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "อัปเดตข้อมูลผู้ใช้สำเร็จ"
 // }
-//
 // Description:
 // Updates the customer username and CUSTOMER profile fields. Phone formatting
 // is normalized and a duplicate username returns 400.
-//
 
 app.put('/api/users/:accountId', async (req, res) => {
     const { accountId } = req.params;
@@ -600,22 +588,18 @@ app.put('/api/users/:accountId', async (req, res) => {
 });
 
 // API TEST: TC-006 - Delete Customer
-//
 // URL: http://localhost:3031/api/users/9001
 // Method: DELETE
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "ลบผู้ใช้งานเรียบร้อยแล้ว"
 // }
-//
 // Description:
 // Deletes a disposable customer account, its LOGIN rows and CUSTOMER row in one
 // transaction. Use an account created only for testing.
-//
 
 app.delete('/api/users/:accountId', async (req, res) => {
     const { accountId } = req.params;
@@ -638,12 +622,11 @@ app.delete('/api/users/:accountId', async (req, res) => {
 // ============================================================================
 // 5. PRODUCTS (EQUIPMENT) & TYPES MANAGEMENT
 // ============================================================================
+
 // API TEST: TC-007 - List Equipment Types
-//
 // URL: http://localhost:3031/api/equipment-types
 // Method: GET
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure: JSON array of type names
 // [
@@ -656,13 +639,11 @@ app.delete('/api/users/:accountId', async (req, res) => {
 //   "Tripod",
 //   "Wireless Microphone"
 // ]
-//
 // Description:
 // Returns distinct equipment types from the database merged with the current
 // built-in type list used by the Admin product form. The obsolete Computer and
 // Speaker options (and their older aliases) were removed because no product in
 // the 80-item catalog uses them.
-//
 
 app.get('/api/equipment-types', async (req, res) => {
     try {
@@ -688,11 +669,9 @@ app.get('/api/equipment-types', async (req, res) => {
 });
 
 // API TEST: TC-008 - List Products
-//
 // URL: http://localhost:3031/api/products
 // Method: GET
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure: JSON array of equipment rows
 // [
@@ -713,19 +692,16 @@ app.get('/api/equipment-types', async (req, res) => {
 //     "stock": 1
 //   }
 // ]
-//
 // Description:
 // Returns every equipment record, including the camera and lens catalog, ordered
 // by equipment_id. Optional query parameters search, brand, type, minPrice and
 // maxPrice narrow the result set without changing the response shape. No
 // parameters returns all 80 products exactly as before.
-//
-// API TEST: TC-017 - Search Products by Name
-//
+
+// API TEST: TC-009 - Search Products by Name
 // URL: http://localhost:3031/api/products?search=Sony
 // Method: GET
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure: JSON array of matching equipment rows
 // [
@@ -736,17 +712,14 @@ app.get('/api/equipment-types', async (req, res) => {
 //     "type": "Camera"
 //   }
 // ]
-//
 // Description:
 // Searches product name, brand, type and description with a parameterized LIKE
 // clause. Matching is case-insensitive under the utf8mb4_unicode_ci collation.
-//
-// API TEST: TC-018 - Filter Products by Category
-//
+
+// API TEST: TC-010 - Filter Products by Category
 // URL: http://localhost:3031/api/products?type=Lens
 // Method: GET
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure: JSON array containing only Lens rows
 // [
@@ -756,24 +729,9 @@ app.get('/api/equipment-types', async (req, res) => {
 //     "type": "Lens"
 //   }
 // ]
-//
 // Description:
 // Filters products by the exact equipment type. Type can be combined with
 // search, brand, minPrice and maxPrice.
-//
-// API TEST: TC-008B - Product Search with Criteria
-//
-// URL: http://localhost:3031/api/products?type=Lens&brand=Canon
-// Method: GET
-// Body: None
-//
-// Expected Status: 200 OK
-// Expected Response Structure: JSON array containing only Canon lenses
-//
-// Description:
-// Verifies server-side filtering with two criteria. Both criteria are bound as
-// SQL parameters; no user input is concatenated into the query.
-//
 
 function parseOptionalNonNegativeNumber(value) {
     if (value === undefined || value === null || String(value).trim() === '') return null;
@@ -831,8 +789,7 @@ app.get('/api/products', async (req, res) => {
     }
 });
 
-// API TEST: TC-009 - Create Product
-//
+// API TEST: TC-011 - Create Product
 // URL: http://localhost:3031/api/products
 // Method: POST
 // Body: application/json
@@ -850,18 +807,15 @@ app.get('/api/products', async (req, res) => {
 //   "detail_images": [],
 //   "stock": 1
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "เพิ่มอุปกรณ์ใหม่สำเร็จ"
 // }
-//
 // Description:
 // Validates the name, type and positive daily rate, allocates the next
 // equipment_id, and inserts one EQUIPMENT row.
-//
 
 app.post('/api/products', async (req, res) => {
     const {
@@ -922,8 +876,7 @@ app.post('/api/products', async (req, res) => {
     }
 });
 
-// API TEST: TC-010 - Update Product
-//
+// API TEST: TC-012 - Update Product
 // URL: http://localhost:3031/api/products/45
 // Method: PUT
 // Body: application/json
@@ -940,18 +893,15 @@ app.post('/api/products', async (req, res) => {
 //   "detail_images": [],
 //   "stock": 1
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "อัปเดตข้อมูลอุปกรณ์สำเร็จ"
 // }
-//
 // Description:
 // Updates an existing equipment row. A missing product returns 404 and stock
 // values are clamped to zero or above.
-//
 
 app.put('/api/products/:id', async (req, res) => {
     const { id } = req.params;
@@ -1020,23 +970,19 @@ app.put('/api/products/:id', async (req, res) => {
     }
 });
 
-// API TEST: TC-011 - Delete Product
-//
+// API TEST: TC-013 - Delete Product
 // URL: http://localhost:3031/api/products/45
 // Method: DELETE
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "ลบอุปกรณ์ออกจากระบบแล้ว"
 // }
-//
 // Description:
 // Deletes one disposable equipment row by equipment_id. A row referenced by
 // ITEM returns 500 because of the foreign key.
-//
 
 app.delete('/api/products/:id', async (req, res) => {
     const { id } = req.params;
@@ -1051,8 +997,8 @@ app.delete('/api/products/:id', async (req, res) => {
 // ============================================================================
 // 6. RENTAL / BOOKING API (WITH TRANSACTION & STOCK CONCURRENCY LOCK)
 // ============================================================================
-// API TEST: TC-012 - Successful Rental API Request
-//
+
+// API TEST: TC-014 - Successful Rental API Request
 // URL: http://localhost:3031/api/rentals
 // Method: POST
 // Body: application/json
@@ -1062,7 +1008,6 @@ app.delete('/api/products/:id', async (req, res) => {
 //   "start_date": "2026-12-01",
 //   "return_date": "2026-12-03"
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
@@ -1080,11 +1025,9 @@ app.delete('/api/products/:id', async (req, res) => {
 //     "status": "Confirmed"
 //   }
 // }
-//
 // Description:
 // Checks that the equipment is available, calculates days, price and deposit,
 // and reduces stock inside a transaction. It does not insert a RENTAL row.
-//
 
 app.post('/api/rentals', async (req, res) => {
     const { account_id, equipment_id, start_date, return_date } = req.body;
@@ -1153,12 +1096,11 @@ app.post('/api/rentals', async (req, res) => {
 // ============================================================================
 // 7. ADMINS MANAGEMENT
 // ============================================================================
-// API TEST: TC-013 - List Administrators
-//
+
+// API TEST: TC-015 - List Administrators
 // URL: http://localhost:3031/api/admins
 // Method: GET
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure: JSON array of administrator accounts
 // [
@@ -1173,17 +1115,14 @@ app.post('/api/rentals', async (req, res) => {
 //     "address": "Bangkok"
 //   }
 // ]
-//
 // Description:
 // Returns all accounts whose role is Admin. Optional search, username and email
 // query parameters narrow the result set. Passwords are never selected.
-//
-// API TEST: TC-019 - Search Admin by Name
-//
+
+// API TEST: TC-016 - Search Admin by Name
 // URL: http://localhost:3031/api/admins?search=Demo
 // Method: GET
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure: JSON array of matching Admin rows
 // [
@@ -1194,27 +1133,12 @@ app.post('/api/rentals', async (req, res) => {
 //     "age": 30
 //   }
 // ]
-//
 // Description:
 // Searches first name, last name, full name, username and email with
 // parameterized SQL. The current route is not protected by a session; it exposes
 // only non-sensitive Admin profile fields and never password material. If
 // authentication is added later, callers must supply the same credentials as the
 // rest of the Admin API; no secret is hardcoded in this test.
-//
-// API TEST: TC-013B - Admin Search with Criteria
-//
-// URL: http://localhost:3031/api/admins?search=Demo
-// Method: GET
-// Body: None
-//
-// Expected Status: 200 OK
-// Expected Response Structure: JSON array containing matching Admin accounts
-//
-// Description:
-// Verifies server-side Admin search without exposing passwords. The response may
-// also be filtered with username=... or email=...
-//
 
 app.get('/api/admins', async (req, res) => {
     try {
@@ -1252,8 +1176,7 @@ app.get('/api/admins', async (req, res) => {
     }
 });
 
-// API TEST: TC-014 - Create Administrator
-//
+// API TEST: TC-017 - Create Administrator
 // URL: http://localhost:3031/api/admins
 // Method: POST
 // Body: application/json
@@ -1266,17 +1189,14 @@ app.get('/api/admins', async (req, res) => {
 //   "email": "test.admin@example.com",
 //   "address": "Bangkok"
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "เพิ่มผู้ดูแลระบบ (Admin) สำเร็จ"
 // }
-//
 // Description:
 // Creates a new USER_ACCOUNT row with role Admin and its matching ADMIN row.
-//
 
 app.post('/api/admins', async (req, res) => {
     const { username, password, first_name, last_name, email, address, age } = req.body;
@@ -1311,8 +1231,7 @@ app.post('/api/admins', async (req, res) => {
     }
 });
 
-// API TEST: TC-015 - Update Administrator
-//
+// API TEST: TC-018 - Update Administrator
 // URL: http://localhost:3031/api/admins/3
 // Method: PUT
 // Body: application/json
@@ -1325,18 +1244,15 @@ app.post('/api/admins', async (req, res) => {
 //   "email": "test.admin@example.com",
 //   "address": "Bangkok"
 // }
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "อัปเดตข้อมูล Admin สำเร็จ"
 // }
-//
 // Description:
 // Updates the admin username and profile. The password is changed only when a
 // non-empty password is supplied.
-//
 
 app.put('/api/admins/:accountId', async (req, res) => {
     const { accountId } = req.params;
@@ -1369,23 +1285,19 @@ app.put('/api/admins/:accountId', async (req, res) => {
     }
 });
 
-// API TEST: TC-016 - Delete Administrator
-//
+// API TEST: TC-019 - Delete Administrator
 // URL: http://localhost:3031/api/admins/3
 // Method: DELETE
 // Body: None
-//
 // Expected Status: 200 OK
 // Expected Response Structure:
 // {
 //   "success": true,
 //   "message": "ลบ Admin เรียบร้อยแล้ว"
 // }
-//
 // Description:
 // Deletes a disposable administrator, its LOGIN rows and USER_ACCOUNT row. The
 // route refuses to delete the last remaining admin.
-//
 
 app.delete('/api/admins/:accountId', async (req, res) => {
     const { accountId } = req.params;
